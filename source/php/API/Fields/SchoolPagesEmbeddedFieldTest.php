@@ -14,7 +14,7 @@ class SchoolPagesEmbeddedFieldTest extends TestCase
     private function createEmptyGetPostsMock(): GetPosts&ApplyFilters
     {
         return new class implements GetPosts, ApplyFilters {
-            public function getPosts(array $args = null): array
+            public function getPosts(?array $args = null): array
             {
                 return [];
             }
@@ -35,7 +35,7 @@ class SchoolPagesEmbeddedFieldTest extends TestCase
                 $this->pages             = $pages;
                 $this->expectedMetaValue = $expectedMetaValue;
             }
-            public function getPosts(array $args = null): array
+            public function getPosts(?array $args = null): array
             {
                 if (isset($args['meta_value']) && $args['meta_value'] === $this->expectedMetaValue) {
                     return $this->pages;

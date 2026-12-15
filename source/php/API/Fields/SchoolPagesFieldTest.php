@@ -12,7 +12,7 @@ class SchoolPagesFieldTest extends TestCase
     private function createEmptyGetPostsMock(): GetPosts
     {
         return new class implements GetPosts {
-            public function getPosts(array $args = null): array
+            public function getPosts(?array $args = null): array
             {
                 return [];
             }
@@ -29,7 +29,7 @@ class SchoolPagesFieldTest extends TestCase
                 $this->ids               = $ids;
                 $this->expectedMetaValue = $expectedMetaValue;
             }
-            public function getPosts(array $args = null): array
+            public function getPosts(?array $args = null): array
             {
                 if (isset($args['meta_value']) && $args['meta_value'] === $this->expectedMetaValue) {
                     return $this->ids;
